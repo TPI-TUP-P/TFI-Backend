@@ -8,6 +8,7 @@ import RecruiterStats from './RecruiterStats'
 import RecruiterJobs from './RecruiterJobs'
 import RecruiterActivity from './RecruiterActivity'
 import { useRecruiterDashboard } from '../../../../Hooks/useRecruiterDashboard'
+import { useAuthStore } from '../../../stores/useAuthStore'
 
 export default function RecruiterView() {
   const {
@@ -24,6 +25,7 @@ export default function RecruiterView() {
   } = useRecruiterDashboard()
 
   const navigate = useNavigate()
+  const logout = useAuthStore((s) => s.logout)
 
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -37,6 +39,7 @@ export default function RecruiterView() {
       await api.delete('/User/me')
 
       localStorage.removeItem('token')
+      logout()
 
       navigate('/login', { replace: true })
     } catch (error) {

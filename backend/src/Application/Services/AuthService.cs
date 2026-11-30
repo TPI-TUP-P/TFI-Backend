@@ -23,7 +23,7 @@ public class AuthService(IUserRepository userRepository, IJwtService jwtService,
                 await userRepository.UpdateAsync(existingEmail, cancellationToken);
                 await emailService.SendReactivationEmailAsync(existingEmail.Email, existingEmail.ResetToken!);
 
-                throw new BadRequestException("Hemos detectado que tu cuenta estaba dada de baja. Revisa tu correo, te enviamos un enlace para reactivarla.");
+                        throw new AccountDeactivatedException();
             }
             throw new EmailAlredyExistsException();
         }
@@ -76,30 +76,41 @@ public class AuthService(IUserRepository userRepository, IJwtService jwtService,
         await userRepository.UpdateAsync(user, cancellationToken);
     }
 
-    public async Task<LoginResponse> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
+   public async Task<LoginResponse> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
+{
+    var user = await userRepository.GetByEmailWithDeletedUsersAsync(request.Email, cancellationToken);
+    if (user == null)
     {
-        var user = await userRepository.GetByEmailWithDeletedUsersAsync(request.Email, cancellationToken);
-        if (user == null)
-        {
-            throw new InvalidCredentialsException();
-        }
-
-        bool isEquals = passwordHasher.ComparePassword(request.Password, user.Password);
-        if (isEquals == false)
-        {
-            throw new InvalidCredentialsException();
-        }
-        var token = jwtService.GenerateToken(user);
-        return new LoginResponse
-        {
-            Token = token,
-            UserId = user.Id,
-            Name = user.Name,
-            LastName = user.LastName,
-            Email = user.Email,
-            Role = user.Role,
-        };
+        throw new InvalidCredentialsException();
     }
+
+    bool isEquals = passwordHasher.ComparePassword(request.Password, user.Password);
+    if (isEquals == false)
+    {
+        throw new InvalidCredentialsException();
+    }
+
+    if (user.IsActive == false)
+    {
+        user.GeneratePasswordResetToken();
+
+        await userRepository.UpdateAsync(user, cancellationToken);
+        await emailService.SendReactivationEmailAsync(user.Email, user.ResetToken!);
+
+        throw new AccountDeactivatedException();
+    }
+
+    var token = jwtService.GenerateToken(user);
+    return new LoginResponse
+    {
+        Token = token,
+        UserId = user.Id,
+        Name = user.Name,
+        LastName = user.LastName,
+        Email = user.Email,
+        Role = user.Role,
+    };
+}
 
     public async Task ForgotPasswordAsync(ForgotPasswordRequest request, CancellationToken cancellationToken)
     {
@@ -116,7 +127,7 @@ public class AuthService(IUserRepository userRepository, IJwtService jwtService,
             await userRepository.UpdateAsync(user, cancellationToken);
             await emailService.SendReactivationEmailAsync(user.Email, user.ResetToken!);
 
-            throw new BadRequestException("Hemos detectado que tu cuenta estaba dada de baja. Revisa tu correo, te enviamos un enlace para reactivarla.");
+            throw new AccountDeactivatedException();
         }
 
         user.GeneratePasswordResetToken();
