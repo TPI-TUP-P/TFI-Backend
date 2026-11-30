@@ -108,9 +108,9 @@ export default function AdminView() {
         />
 
         <StatCard
-          title="Recruiters"
+          title="Reclutadores"
           value={loadingStats ? '...' : userCount.recruiters}
-          subtitle="Usuarios recruiters"
+          subtitle="Usuarios reclutadores"
         />
 
         <StatCard
