@@ -42,7 +42,7 @@ namespace TuProyecto.WebAPI.Middlewares
                 NegativeNumberException or 
                 NegativeNumbersException => (StatusCodes.Status400BadRequest, "Validación", "No se permiten valores numéricos negativos."),
                 OutRangeException => (StatusCodes.Status400BadRequest, "Validación", "El valor se encuentra fuera del rango permitido."),
-
+                AccountDeactivatedException => (StatusCodes.Status400BadRequest, "Cuenta dada de baja", "Hemos detectado que tu cuenta estaba dada de baja. Revisá tu correo, te enviamos un enlace para reactivarla."),
                 BadRequestException => (StatusCodes.Status400BadRequest, "Petición incorrecta", "Hubo un error al procesar los datos enviados."),
                 BaseApplicationException or 
                 DomainException => (StatusCodes.Status400BadRequest, "Error de operación", "No se pudo completar la operación solicitada."),

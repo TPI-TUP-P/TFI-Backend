@@ -22,7 +22,7 @@ public class UserService(IUserRepository _userRepository, IStorageService _stora
 
         if (user is null)
         {
-            throw new Exception("User not found.");
+            throw new NotFoundException("User");
         }
 
         return new GetByIdResponse
@@ -44,7 +44,7 @@ public class UserService(IUserRepository _userRepository, IStorageService _stora
         var user = await _userRepository.GetByIdAsync(userId, cancellationToken);
         if (user == null)
         {
-            throw new Exception("User not found");
+            throw new NotFoundException("User");
         }
 
         if (string.IsNullOrEmpty(user.CVFilePath))
