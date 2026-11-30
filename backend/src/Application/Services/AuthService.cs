@@ -127,7 +127,7 @@ public class AuthService(IUserRepository userRepository, IJwtService jwtService,
             await userRepository.UpdateAsync(user, cancellationToken);
             await emailService.SendReactivationEmailAsync(user.Email, user.ResetToken!);
 
-            throw new BadRequestException("Hemos detectado que tu cuenta estaba dada de baja. Revisa tu correo, te enviamos un enlace para reactivarla.");
+            throw new AccountDeactivatedException();
         }
 
         user.GeneratePasswordResetToken();
