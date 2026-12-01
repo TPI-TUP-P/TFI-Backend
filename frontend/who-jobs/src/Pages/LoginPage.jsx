@@ -86,16 +86,13 @@ const LoginPage = () => {
   {/* Formulario de Login */}
   <div className="flex-1 flex items-center justify-center px-6 py-16 sm:px-10">
     <div className="w-full max-w-sm">
-      <button
-        type="button"
-        onClick={() =>
-          window.history.state?.idx > 0 ? navigate(-1) : navigate("/")
-        }
+      <Link
+        to="/"
         className="mb-6 inline-flex items-center gap-1.5 font-mono text-xs text-brand-muted hover:text-brand-title transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        Volver
-      </button>
+        Volver al inicio
+      </Link>
 
       <div className="lg:hidden mb-10 text-center">
         <span className="font-bold text-2xl text-brand-title">

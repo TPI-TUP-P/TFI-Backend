@@ -67,7 +67,7 @@ const AppNavbar = () => {
         </div>
 
         <div className="flex items-center justify-between gap-4 md:hidden">
-          <Link to="/dashboard" className="font-display text-base font-semibold text-brand-title">
+          <Link to="/home" className="font-display text-base font-semibold text-brand-title">
             Who<span className="text-brand-accent">Jobs</span>
           </Link>
           <button onClick={() => setOpen(!open)} className="text-brand-title">

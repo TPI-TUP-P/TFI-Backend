@@ -4,6 +4,8 @@ export default function CandidateStats({
   postulationCount,
   postulations,
   loading,
+    hasCv,
+
 }) {
   const pendingCount = postulations.filter(
     p => p.state === 'Pending'
@@ -34,10 +36,10 @@ export default function CandidateStats({
         subtitle="Procesos avanzados"
       />
 
-      <StatCard
-        title="CV actualizado"
-        value="Sí"
-        subtitle="Última subida"
+          <StatCard
+        title="CV cargado"
+        value={hasCv ? 'Sí' : 'No'}
+        subtitle={hasCv ? 'Listo para postularte' : 'Todavía no subiste un CV'}
       />
 
     </div>

@@ -12,6 +12,7 @@ const ROLE_PERMITIDOS = [1, 2, 3];
 
 const JobsPage = () => {
   const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -26,6 +27,8 @@ const JobsPage = () => {
       setTotalPages(response.totalPages);
     } catch (error) {
       console.error("Error fetching jobs:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -90,6 +93,7 @@ const JobsPage = () => {
 
           <JobCardList
             jobs={jobs}
+            loading={loading}
             onDelete={handleDeleteJob}
             appliedJobsMap={appliedJobsMap}
             onApplied={markApplied}
