@@ -12,6 +12,7 @@ import Toast from "../../Components/common/Toast";
 import Pagination from "../../Components/jobs/Pagination";
 import StarRating from "../../Components/common/StarRating";
 import RatingDisplay from "../../Components/common/RatingDisplay";
+import { showErrorToast } from "../../Components/AppToaster";
 
 const APPLY_ROLES = [0, 2, 3]; // Candidate, Admin, SuperAdmin
 const ADMIN_ROLES = [2, 3]; // Admin, SuperAdmin
@@ -276,7 +277,7 @@ const JobDetailPage = () => {
         prev.map((p) => (p.id === postulationId ? { ...p, state: newState } : p))
       );
     } catch (err) {
-      alert("No se pudo actualizar la postulación.");
+      showErrorToast("No se pudo actualizar la postulación.");
     }
   };
 

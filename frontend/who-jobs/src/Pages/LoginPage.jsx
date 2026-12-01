@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import Button from "../Components/ui/Button";
 import { authService } from "../Services/auth.service";
-import { ArrowRight, LogIn, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, LogIn, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../Components/stores/useAuthStore";
 const LoginPage = () => {
@@ -86,6 +86,14 @@ const LoginPage = () => {
   {/* Formulario de Login */}
   <div className="flex-1 flex items-center justify-center px-6 py-16 sm:px-10">
     <div className="w-full max-w-sm">
+      <Link
+        to="/"
+        className="mb-6 inline-flex items-center gap-1.5 font-mono text-xs text-brand-muted hover:text-brand-title transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Volver al inicio
+      </Link>
+
       <div className="lg:hidden mb-10 text-center">
         <span className="font-bold text-2xl text-brand-title">
           Who<span className="text-brand-accent">Jobs</span>
