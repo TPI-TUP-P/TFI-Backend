@@ -6,6 +6,7 @@ import CreateJobModal from "../Components/jobs/CreateJobModal";
 import { jobService } from "../Services/job.service";
 import { useAuthStore } from "../Components/stores/useAuthStore";
 import { usePostulatedJobs } from "../Hooks/usePostulatedJobs";
+import { showErrorToast } from "../Components/AppToaster";
 
 const ROLE_PERMITIDOS = [1, 2, 3];
 
@@ -42,7 +43,7 @@ const JobsPage = () => {
       await jobService.remove(id);
       setJobs((prev) => prev.filter((job) => job.id !== id));
     } catch (error) {
-      alert("No se pudo eliminar la publicación. Intentá de nuevo.");
+      showErrorToast("No se pudo eliminar la publicación. Intentá de nuevo.");
     }
   };
 

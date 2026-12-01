@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { userService } from "../../Services/user.service";
 import { calificationService } from "../../Services/calification.service";
 import RatingDisplay from "../common/RatingDisplay";
+import { showErrorToast } from "../AppToaster";
 
 const getInitials = (name = "", lastName = "") => {
   const first = name.trim().charAt(0) || "";
@@ -45,7 +46,7 @@ const ProfileCard = () => {
       const url = await userService.getMyCvUrl();
       window.open(url, "_blank", "noopener,noreferrer");
     } catch (err) {
-      alert("No se pudo obtener el CV.");
+      showErrorToast("No se pudo obtener el CV.");
     } finally {
       setDownloadingCv(false);
     }
