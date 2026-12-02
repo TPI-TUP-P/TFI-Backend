@@ -166,10 +166,11 @@ export default function CandidateView() {
         </div>
 
         {/* Estadísticas */}
-        <CandidateStats
+                <CandidateStats
           postulationCount={postulationCount}
           postulations={postulations}
           loading={loadingPostulations}
+          hasCv={Boolean(user?.cvFileName)}
         />
 
         {/* CV */}

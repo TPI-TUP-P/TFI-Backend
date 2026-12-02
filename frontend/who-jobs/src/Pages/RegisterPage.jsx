@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useAuthLandingStore } from "../Components/stores/useAuthLandingStore";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Input from "../Components/ui/Input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../Components/schemas/auth.schema";
 import Button from "../Components/ui/Button";
 import { authService } from "../Services/auth.service";
 import { ROLE_TO_NUMBER } from "../Utils/roles";
-import { ArrowRight, Sparkles, UserPlus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles, UserPlus } from "lucide-react";
 import RoleSelector from "../Components/auth/RoleSelector";
 const RegisterPage = () => {
   const [errorMessage, setErrorMessage] = useState("");
@@ -89,6 +89,14 @@ const RegisterPage = () => {
       {/* Formulario de Registro */}
       <div className="flex-1 flex items-center justify-center px-6 py-16 sm:px-10">
         <div className="w-full max-w-md">
+          <Link
+            to="/"
+            className="mb-6 inline-flex items-center gap-1.5 font-mono text-xs text-brand-muted hover:text-brand-title transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Volver al inicio
+          </Link>
+
           <div className="lg:hidden mb-10 text-center">
             <span className="font-bold text-2xl text-brand-title">
               Who<span className="text-brand-accent">Jobs</span>

@@ -53,13 +53,10 @@ public class SupabaseStorageService : IStorageService
         };
 
 
-        //header de autenticacion
-        request.Headers.Authorization =
-            new AuthenticationHeaderValue("Bearer", _options.Key);
 
 
-        //header de configuracion
-        request.Headers.Add("apikey", _options.Key);
+        AddAuthHeaders(request);
+
         request.Headers.Add("x-upsert", "false");
         request.Headers.Add("cache-control", "3600");
 
@@ -79,33 +76,32 @@ public class SupabaseStorageService : IStorageService
 
 
     public async Task<string> GetSignedUrlAsync(string objectPath, int expiresInSeconds = 300)
-{
-    var url = $"{_options.Url}/storage/v1/object/sign/{_options.Bucket}/{objectPath}";
-
-    var request = new HttpRequestMessage(HttpMethod.Post, url)
     {
-        Content = new StringContent(
-            JsonSerializer.Serialize(new { expiresIn = expiresInSeconds }),
-            Encoding.UTF8,
-            "application/json")
-    };
+        var url = $"{_options.Url}/storage/v1/object/sign/{_options.Bucket}/{objectPath}";
 
-    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.Key);
-    request.Headers.Add("apikey", _options.Key);
+        var request = new HttpRequestMessage(HttpMethod.Post, url)
+        {
+            Content = new StringContent(
+                JsonSerializer.Serialize(new { expiresIn = expiresInSeconds }),
+                Encoding.UTF8,
+                "application/json")
+        };
 
-    var response = await _httpClient.SendAsync(request);
-    var body = await response.Content.ReadAsStringAsync();
+        AddAuthHeaders(request);
 
-    if (!response.IsSuccessStatusCode)
-    {
-        throw new Exception($"Error al generar URL firmada: {body}");
+        var response = await _httpClient.SendAsync(request);
+        var body = await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception($"Error al generar URL firmada: {body}");
+        }
+
+        using var doc = JsonDocument.Parse(body);
+        var signedPath = doc.RootElement.GetProperty("signedURL").GetString();
+
+        return $"{_options.Url}/storage/v1{signedPath}";
     }
-
-    using var doc = JsonDocument.Parse(body);
-    var signedPath = doc.RootElement.GetProperty("signedURL").GetString();
-
-    return $"{_options.Url}/storage/v1{signedPath}";
-}
 
     public async Task DeleteAsync(string path)
     {
@@ -116,22 +112,23 @@ public class SupabaseStorageService : IStorageService
         //se crea la peticion delete
         var request = new HttpRequestMessage(HttpMethod.Delete, url);
 
-        //header de autenticacion
-        request.Headers.Authorization =
-            new AuthenticationHeaderValue("Bearer", _options.Key);
-
-
-        //header de configuracion
-        request.Headers.Add("apikey", _options.Key);
-
+        AddAuthHeaders(request);
         //se hace la peticion
         var response = await _httpClient.SendAsync(request);
 
         response.EnsureSuccessStatusCode();
     }
+    private void AddAuthHeaders(HttpRequestMessage request)
+    {
+        request.Headers.Add("apikey", _options.Key);
 
+        if (_options.Key.StartsWith("eyJ", StringComparison.Ordinal))
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", _options.Key);
+    }
     private static void ValidateFile(IFormFile file)
     {
+
         if (file == null || file.Length == 0)
             throw new ArgumentException("Debe seleccionar un archivo.");
 
@@ -164,8 +161,7 @@ public class SupabaseStorageService : IStorageService
             Content = content
         };
 
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.Key);
-        request.Headers.Add("apikey", _options.Key);
+        AddAuthHeaders(request);
         request.Headers.Add("x-upsert", "true");
         request.Headers.Add("cache-control", "3600");
 

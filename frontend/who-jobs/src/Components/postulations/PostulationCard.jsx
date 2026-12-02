@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { postulationService } from "../../Services/postulation.service";
+import { showErrorToast } from "../AppToaster";
 
 const stateLabels = {
   0: { text: "Pendiente", color: "bg-yellow-100 text-yellow-700" },
@@ -34,7 +35,7 @@ const PostulationCard = ({ postulation, onUpdateState }) => {
       const url = await postulationService.getCvUrl(postulation.id);
       window.open(url, "_blank", "noopener,noreferrer");
     } catch {
-      alert("No se pudo obtener el CV.");
+      showErrorToast("No se pudo obtener el CV.");
     } finally {
       setDownloadingCv(false);
     }
